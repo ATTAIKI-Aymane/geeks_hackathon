@@ -1,0 +1,53 @@
+<h1 class="mb-4">Nos Produits</h1>
+
+<form method="GET" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <input type="text" name="search" class="form-control" placeholder="Rechercher par nom" value="<%= typeof search !== 'undefined' ? search : '' %>">
+  </div>
+  <div class="col-md-3">
+    <select name="category" class="form-select">
+      <option value="">Toutes les catégories</option>
+      <option value="Ordinateurs">Ordinateurs</option>
+      <option value="Smartphones">Smartphones</option>
+      <option value="Accessoires">Accessoires</option>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="color" class="form-select">
+      <option value="">Toutes les couleurs</option>
+      <option value="Noir">Noir</option>
+      <option value="Blanc">Blanc</option>
+      <option value="Rouge">Rouge</option>
+      <option value="Bleu">Bleu</option>
+      <option value="Gris">Gris</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100">Filtrer</button>
+  </div>
+</form>
+
+<div class="row">
+  <% if (products.length === 0) { %>
+    <p>Aucun produit trouvé</p>
+  <% } else { %>
+    <% products.forEach(p => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <!-- Ajouter le lien vers le détail -->
+          <a href="/products/<%= p._id %>">
+            <img src="/images/<%= p.image %>" class="card-img-top" alt="<%= p.name %>" style="width: AUTO; height: 300PX; margin: 5%; object-fit: cover; border-radius: 8px;">
+          </a>
+          <div class="card-body">
+            <h5 class="card-title"><%= p.name %></h5>
+            <p class="card-text"><%= p.description.substring(0, 50) %>...</p>
+            <p class="card-text"><strong>Catégorie :</strong> <%= p.category %></p>
+            <p class="card-text"><strong>Couleur :</strong> <%= p.color %></p>
+            <p class="card-text"><strong>Prix :</strong> $<%= p.price %></p>
+            <a href="/products/<%= p._id %>" class="btn btn-primary">Voir détails</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
